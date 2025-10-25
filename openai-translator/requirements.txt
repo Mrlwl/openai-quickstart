@@ -1,4 +1,4 @@
-openai==1.14.2
+openai==1.109.1
 pdfplumber
 simplejson
 requests
