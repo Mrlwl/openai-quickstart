@@ -37,10 +37,12 @@ class OtherOpenAIModel(Model):
             except openai.APIConnectionError as e:
                 print("The server could not be reached")
                 print(e.__cause__)  # an underlying Exception, likely raised within httpx.            except requests.exceptions.Timeout as e:
+                raise Exception(f"api接口连接错误：{e}")
             except openai.APIStatusError as e:
                 print("Another non-200-range status code was received")
                 print(e.status_code)
                 print(e.response)
+                raise Exception(f"api接口调用错误：{e}")
             except Exception as e:
                 raise Exception(f"发生了未知错误：{e}")
         return "", False
